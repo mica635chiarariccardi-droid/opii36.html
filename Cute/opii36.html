@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Per te, mio Adrian ♡</title>
+
+<style>
+
+/* =================================
+   1. COLORES PRINCIPALES
+================================= */
+
+:root {
+    --cream: #fffdf1;
+    --blue: #183b91;
+    --red: #ed382b;
+    --ink: #171717;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--cream);
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   2. VIDEO DE FONDO
+   Coloca AA.mp4 junto a index.html
+================================= */
+
+#fondo {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+.velo {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 253, 241, .28);
+    z-index: -1;
+}
+
+
+/* =================================
+   3. PANTALLA Y PORTADA
+================================= */
+
+.pantalla {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.inicio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+button {
+    border: 1px solid var(--blue);
+    background: rgba(255, 253, 241, .88);
+    color: var(--blue);
+    padding: 14px 28px;
+    border-radius: 3px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    background: var(--blue);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.boton-portada {
+    padding: 17px 42px;
+    font-size: 22px;
+    background: rgba(255, 253, 241, .88);
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    box-shadow: 0 8px 24px rgba(20, 40, 70, .12);
+}
+
+
+/* =================================
+   4. CARTITAS / ETAPAS
+================================= */
+
+.etapa {
+    display: none;
+    width: min(620px, 100%);
+    padding: 34px 28px;
+    background: rgba(255, 253, 241, .91);
+    border: 1px solid rgba(24, 59, 145, .35);
+    box-shadow: 0 12px 35px rgba(20, 40, 70, .12);
+    animation: aparecer .45s ease;
+}
+
+.etapa.activa {
+    display: block;
+}
+
+.numero {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.etapa h2 {
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: normal;
+    margin: 12px 0;
+}
+
+.mensaje {
+    font-size: 17px;
+    line-height: 1.8;
+    white-space: pre-line;
+    margin: 18px 0 26px;
+}
+
+.volver {
+    display: block;
+    margin: 18px auto 0;
+    border: 0;
+    background: transparent;
+    color: #52647d;
+    font-size: 13px;
+    padding: 8px;
+}
+
+.volver:hover {
+    background: transparent;
+    color: var(--red);
+    transform: none;
+    text-decoration: underline;
+}
+
+.progreso {
+    margin-top: 24px;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    color: #53677e;
+}
+
+
+/* =================================
+   5. MARCO DE LAS FOTOGRAFÍAS
+   Fotografías horizontales
+================================= */
+
+.foto-recuerdo {
+    position: relative;
+    width: min(350px, 90%);
+    height: 230px;
+    margin: 65px auto 35px;
+    padding: 9px;
+    background: #fffdf7;
+    border: 1px solid rgba(24, 59, 145, .2);
+    box-shadow: 0 8px 22px rgba(20, 40, 70, .12);
+}
+
+.foto-principal {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.marco-vacio {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: #f5f1df;
+    color: #71899a;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+}
+
+
+/* =================================
+   6. SEGUNDA IMAGEN: FORMATO 900 x 1600
+   Proporción vertical 9:16.
+   Se muestra completa, sin recortarla.
+================================= */
+
+.foto-vertical {
+    width: min(300px, 85%);
+    height: auto;
+    aspect-ratio: 9 / 16;
+    margin: 45px auto 35px;
+    padding: 9px;
+}
+
+.foto-vertical .foto-principal {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #f5f1df;
+}
+
+
+/* =================================
+   7. GIFS COMO PEGATINAS
+================================= */
+
+.gif-esquina {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.gif-esquina.izquierda {
+    top: -70px;
+    left: -28px;
+}
+
+.gif-esquina.derecha {
+    top: -70px;
+    right: -28px;
+}
+
+
+/* =================================
+   8. ANIMACIONES
+================================= */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =================================
+   9. DISEÑO PARA CELULARES
+================================= */
+
+@media (max-width: 600px) {
+
+    .pantalla {
+        padding: 20px 12px;
+    }
+
+    .etapa {
+        padding: 28px 20px;
+    }
+
+    .mensaje {
+        font-size: 16px;
+    }
+
+    .foto-recuerdo:not(.foto-vertical) {
+        height: 190px;
+        width: calc(100% - 20px);
+    }
+
+    .foto-vertical {
+        width: min(280px, 85%);
+        aspect-ratio: 9 / 16;
+        height: auto;
+        margin: 40px auto 30px;
+    }
+
+    .gif-esquina {
+        width: 60px;
+        height: 60px;
+    }
+
+    .gif-esquina.izquierda {
+        top: -57px;
+        left: -23px;
+    }
+
+    .gif-esquina.derecha {
+        top: -57px;
+        right: -23px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- =================================
+     VIDEO DE FONDO
+================================= -->
+
+<video id="fondo" autoplay muted loop playsinline>
+    <source src="AA.mp4" type="video/mp4">
+</video>
+
+<div class="velo"></div>
+
+
+<!-- =================================
+     PORTADA
+================================= -->
+
+<main class="pantalla">
+
+    <section class="inicio" id="inicio">
+
+        <button class="boton-portada"
+                onclick="mostrarEtapa(1)">
+            Per te ♡
+        </button>
+
+    </section>
+
+
+    <!-- =================================
+         ETAPA 1: EL COMIENZO
+    ================================= -->
+
+    <section class="etapa" id="etapa1">
+
+        <div class="numero">
+            01 · Solo Grazie...
+        </div>
+
+        <h2>Ya pasó un Año!</h2>
+
+        <p class="mensaje">6 de febrero,
+Gracias por quedarte,
+Gracias por amarme,
+Gracias por este año increíble,
+Gracias porque te he esperado desde que nací y llegaste,
+Ahora en mi vida tienes rostro, personalidad; te puedo ver a mi lado,
+te volviste realidad....
+Ha pasado un año y aún no lo creo,
+No puedo creer cómo este ángel lo pueda llamar "mio",
+Permanece a mi lado, sigue siendo mi Adrianuccio...
+No olvidaré nunca esas palabras aquel día..
+la tua,
+
+Chiaretta.</p>
+
+        <div class="foto-recuerdo">
+
+            <img class="foto-principal"
+                 src="foto_02.bmp"
+                 alt="Foto de nuestro comienzo"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+            <div class="marco-vacio" style="display:none;">
+                PON AQUÍ TU FOTO
+            </div>
+
+            <img class="gif-esquina izquierda"
+                 src="mitao-cat-mochi-mochi-cat.gif"
+                 alt="">
+
+        </div>
+
+        <button onclick="mostrarEtapa(2)">
+            Siguiente capítulo →
+        </button>
+
+        <div class="progreso">
+            ♡ 1 / 5 ♡
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         ETAPA 2: OGNI GIORNO
+    ================================= -->
+
+    <section class="etapa" id="etapa2">
+
+        <div class="numero">
+            02 · Ogni Giorno
+        </div>
+
+        <h2>Ascoltami...</h2>
+
+        <p class="mensaje">cada día lo siento como fuera el primero...
+Amo essere accanto a te,
+Amo i tuoi occhi,
+Amo il tuo sorriso,
+Amo il tuo modo di fare,
+Amo la forma in cui si curva la tua bocca cuando sorridi,
+Amo sentire le tue risate,
+Amo il tuo odore,
+Amo le tue braccia,
+Amo il tuo corpo,
+Amo la tua essenza,
+Amo come sei nel modo,
+Amo la tua dolcezza,
+Amo come mi baci,
+Amo ogni tuo singolo respiro
+Amo come tu ti appoggi a me ed io a te...
+Amo sentirti dire "ti amo di piú" cuando sai che non mi arrenderó a dirti che io lo faccio di piú,
+Amo il tempo assieme,
+Amo il nostro primo Anno!</p>
+
+        <!-- SEGUNDA FOTOGRAFÍA: 900 x 1600 -->
+
+        <div class="foto-recuerdo foto-vertical">
+
+            <img class="foto-principal"
+                 src="1000033785.jpeg"
+                 alt="Nuestro recuerdo especial"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+            <div class="marco-vacio" style="display:none;">
+                NO SE PUDO CARGAR LA FOTO
+            </div>
+
+            <img class="gif-esquina izquierda"
+                 src="unnamed.gif"
+                 alt="">
+
+        </div>
+
+        <button onclick="mostrarEtapa(3)">
+            Seguir descubriendo →
+        </button>
+
+        <div class="progreso">
+            ♡ 2 / 5 ♡
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         ETAPA 3: CANCIONES
+    ================================= -->
+
+    <section class="etapa" id="etapa3">
+
+        <div class="numero">
+            03 · Tanti  ricordi di te
+        </div>
+
+        <h2>il mio angelo!</h2>
+
+        <p class="mensaje"> Tienes el lugar más especial en mi vida!
+		                    Me encanta tenerte abrazado todo el tiempo y sentirme cuidada por ti,
+                            Gracias por toda la paciencia que mostraste conmigo este Año,
+							gracias por amarme muuucho muuucho! y siempre hacerme sentir bien y 
+							darme muchos ánimos, recordarme que soy tu princesa y que siempre estás
+      						Para mi...
+                            Nuestra relación durará per sempre!!
+                            Te amo amor, que hermosos momentos hemos creado juntos!							</p>
+
+        <div class="foto-recuerdo">
+
+            <img class="foto-principal"
+                 src="1000025053.jpeg"
+                 alt="Nuestra canción"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+            </div>
+
+            
+
+            <img class="gif-esquina derecha"
+                 src="unnamed1.gif"
+                 alt="">
+
+        </div>
+
+        <button onclick="mostrarEtapa(4)">
+            Un capítulo más →
+        </button>
+
+        <div class="progreso">
+            ♡ 3 / 5 ♡
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         ETAPA 4: CARTA
+    ================================= -->
+
+    <section class="etapa" id="etapa4">
+
+        <div class="numero">
+            04 · Una promessa...
+        </div>
+
+        <h2>Mi querido Adrianuccio</h2>
+
+        <p class="mensaje">Prometeme que cualquier dificultad que se nos presente,
+                           Lo resolveremos juntos,
+                           que cuando te sientas triste, cansado, agotado, te refugies en mi,
+						   que a pesar que aveces estemos lejos, nunca dejarás de pensarme,
+						   buscame incluso si se siente difícil,
+						   dedicame tu tiempo...es el mejor regalo
+						   
+						   Te amo...</p>
+
+        <div class="foto-recuerdo">
+
+            <img class="foto-principal"
+                 src="1000035620.jpeg"
+                 alt="Foto para nuestra carta"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+
+            <div class="marco-vacio" style="display:none;">
+                PON AQUÍ TU FOTO
+            </div>
+
+            <img class="gif-esquina izquierda"
+                 src="unnamed1.gif"
+                 alt="">
+
+            <img class="gif-esquina derecha"
+                 src="unnamed2.gif"
+                 alt="">
+
+        </div>
+
+        <button onclick="mostrarEtapa(5)">
+            Llegar a la última sorpresa →
+        </button>
+
+        <div class="progreso">
+            ♡ 4 / 5 ♡
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================
+         ETAPA 5: FINAL
+    ================================= -->
+
+    <section class="etapa" id="etapa5">
+
+        <div class="numero">
+            05 · Felice primo anno!
+        </div>
+
+        <h2>Un Anno Insieme! ♡</h2>
+
+        <p class="mensaje">Gracias por este primer año, Adrianuccio!
+                           He aprendido muchisimas cosas contigo, ya sea de ti 
+						   y de mi misma también, he crecido junto a ti y he 
+						   cambiado mi forma de ver al mundo y mi perspectiva 
+						   gracias a ti!
+						   Il nostro amore va fuori dalli schemi! Te amo, espero 
+						   seguir creciendo contigo y pasar cada etapa de nuestras
+						   vidad juntos a pesar de todo...juntos lo logrames todo!
+						   Eres mi vida, mi todo y mi fuerza...te amo
+						   Gracias por este año increíble y lleno de sorpresas.
+						   
+						   6/02/2026 - 6/02/2027
+						   
+						   Chiaretta & Adrianuccio
+						        per sempre
+								   ∞
+
+Ti voglio bene. ♡</p>
+
+        <button onclick="volverAlInicio()">
+            Volver a nuestra portada
+        </button>
+
+        <div class="progreso">
+            ♡ 5 / 5 · fin de este capítulo ♡
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =================================
+     10. FUNCIONES PARA DESBLOQUEAR
+================================= -->
+
+<script>
+
+function mostrarEtapa(numero) {
+
+    document.getElementById("inicio").style.display = "none";
+
+    for (let i = 1; i <= 5; i++) {
+
+        document.getElementById("etapa" + i)
+            .classList.remove("activa");
+
+    }
+
+    document.getElementById("etapa" + numero)
+        .classList.add("activa");
+
+    window.scrollTo(0, 0);
+
+}
+
+
+function volverAlInicio() {
+
+    for (let i = 1; i <= 5; i++) {
+
+        document.getElementById("etapa" + i)
+            .classList.remove("activa");
+
+    }
+
+    document.getElementById("inicio").style.display = "flex";
+
+    window.scrollTo(0, 0);
+
+}
+
+</script>
+
+</body>
+</html>
